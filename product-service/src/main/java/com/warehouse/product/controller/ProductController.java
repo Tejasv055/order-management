@@ -24,8 +24,8 @@ public class ProductController {
         return ResponseEntity.status(HttpStatus.CREATED).body(savedProduct);
     }
 
-    @GetMapping("/{id}")
-    public ResponseEntity<ProductResponse> getProduct(@PathVariable final Long productId) {
+    @GetMapping("/{productId}")
+    public ResponseEntity<ProductResponse> getProduct(@PathVariable("productId") final Long productId) {
         final var productInfo = productService.getProduct(productId);
 
         return ResponseEntity.ok(productInfo);
