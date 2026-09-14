@@ -38,7 +38,7 @@ public class ProductController {
         return ResponseEntity.ok(productInfo);
     }
 
-    @PutMapping("/{id}")
+    @PutMapping("/{productId}")
     public ResponseEntity<ProductResponse> updateProduct(@PathVariable final Long productId,
                                                          @Valid @RequestBody final ProductRequest request) {
         final var updatedProduct = productService.updateProduct(productId, request);

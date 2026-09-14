@@ -7,6 +7,8 @@ import com.warehouse.product.mapper.ProductMapper;
 import com.warehouse.product.repository.ProductRepository;
 import lombok.RequiredArgsConstructor;
 
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -26,11 +28,12 @@ public class ProductService {
         return productMapper.toResponse(savedProduct);
     }
 
-    public ProductResponse getProduct(final Long id) {
-        final var product = productRepository.findById(id);
+    @Cacheable(value = "products", key = "#productId")
+    public ProductResponse getProduct(final Long productId) {
+        final var product = productRepository.findById(productId);
 
         if (product.isEmpty()) {
-            throw new ProductNotFoundException("Product Not Found" + id);
+            throw new ProductNotFoundException("Product Not Found" + productId);
         }
 
         return productMapper.toResponse(product.get());
@@ -41,12 +44,13 @@ public class ProductService {
             productMapper::toResponse).toList();
     }
 
-    public ProductResponse updateProduct(final Long id,
+    @CacheEvict(value = "products", key = "#productId")
+    public ProductResponse updateProduct(final Long productId,
                                          final ProductRequest request) {
-        final var product = productRepository.findById(id);
+        final var product = productRepository.findById(productId);
 
         if (product.isEmpty()) {
-            throw new ProductNotFoundException("Product Not Found" + id);
+            throw new ProductNotFoundException("Product Not Found" + productId);
         }
 
         final var productInfo = product.get();
@@ -64,11 +68,12 @@ public class ProductService {
 
     }
 
-    public void deleteProduct(final Long id) {
-        final var product = productRepository.findById(id);
+    @CacheEvict(value = "products", key = "#productId")
+    public void deleteProduct(final Long productId) {
+        final var product = productRepository.findById(productId);
 
         if (product.isEmpty()) {
-            throw new ProductNotFoundException("Product Not Found" + id);
+            throw new ProductNotFoundException("Product Not Found" + productId);
         }
 
         productRepository.delete(product.get());
