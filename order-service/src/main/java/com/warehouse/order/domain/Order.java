@@ -47,4 +47,7 @@ public class Order {
         this.items = items;
     }
 
+    public void setStatus(final OrderStatus status) {
+        this.status = status;
+    }
 }
